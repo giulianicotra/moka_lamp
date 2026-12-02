@@ -4,12 +4,21 @@ Braccio-lampada a 5 gradi di libertà a forma di moka, derivato da [LeLamp](http
 Base = caldaia (servo J1) sopra un plinto con l'elettronica. Braccio + testa = parte alta della moka.
 Luce: anello WS2812 da 12 LED (ø40/ø25) + lampadina centrale ø15×35 (fissata con colla a caldo).
 
+<p align="center">
+  <img src="docs/assieme_iso.png" width="48%" alt="Assieme nella posa di lavoro">
+  <img src="docs/assieme_lato.png" width="48%" alt="Vista laterale">
+</p>
+
+Arancio = pezzi removibili (coperchi e guance posteriori), blu = flange folli, giallo = lampadina.
+Immagini rigenerabili con `scripts/render_readme.py`.
+
 ## File
 
 | File | Contenuto |
 |---|---|
 | `scripts/build_moka_lamp.py` | Generatore parametrico: costruisce tutti i pezzi, fa le verifiche, salva `moka_lamp.FCStd` |
 | `ref/ST3215.step` | Modello del servo Feetech STS3215 (da LeLamp), usato dallo script |
+| `scripts/render_readme.py` | Rigenera le immagini in `docs/` |
 | `scripts/export_stl.py` | Sceglie l'orientamento di stampa di ogni pezzo e scrive gli STL in `stl/` |
 | `moka_lamp.FCStd` | Assieme FreeCAD nella posa di lavoro |
 | `stl/*.stl` | 19 pezzi, già orientati e appoggiati sul piatto |
