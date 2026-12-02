@@ -24,8 +24,8 @@ import FreeCAD as App
 import Part
 
 V = App.Vector
-OUT_DIR = "/home/giulia/cad/moka_lamp"
-SERVO_STEP = "/home/giulia/cad/LeLamp/docs/assets/step/ST3215.step"
+OUT_DIR = os.environ.get("MOKA_DIR", "/home/giulia/cad/moka_lamp")   # cartella del repo
+SERVO_STEP = os.path.join(OUT_DIR, "ref", "ST3215.step")
 
 # ------------------------------------------------------------------ PARAMETRI
 P = dict(

@@ -9,6 +9,7 @@ Luce: anello WS2812 da 12 LED (ø40/ø25) + lampadina centrale ø15×35 (fissata
 | File | Contenuto |
 |---|---|
 | `scripts/build_moka_lamp.py` | Generatore parametrico: costruisce tutti i pezzi, fa le verifiche, salva `moka_lamp.FCStd` |
+| `ref/ST3215.step` | Modello del servo Feetech STS3215 (da LeLamp), usato dallo script |
 | `scripts/export_stl.py` | Sceglie l'orientamento di stampa di ogni pezzo e scrive gli STL in `stl/` |
 | `moka_lamp.FCStd` | Assieme FreeCAD nella posa di lavoro |
 | `stl/*.stl` | 19 pezzi, già orientati e appoggiati sul piatto |
@@ -16,7 +17,7 @@ Luce: anello WS2812 da 12 LED (ø40/ø25) + lampadina centrale ø15×35 (fissata
 | `report_stampa.txt` | Orientamento, ponti e sbalzi di ogni pezzo |
 | `lista_viti.txt` | Viti e lunghezze dei cavi |
 
-Rigenerare:
+Rigenerare (se il repo non è in `/home/giulia/cad/moka_lamp`, imposta prima `export MOKA_DIR=/percorso/del/repo` e cambia il percorso nei comandi):
 ```
 freecad.cmd -c "exec(open('/home/giulia/cad/moka_lamp/scripts/build_moka_lamp.py').read())"
 freecad.cmd -c "exec(open('/home/giulia/cad/moka_lamp/scripts/export_stl.py').read())"

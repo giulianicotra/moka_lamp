@@ -6,7 +6,7 @@ import os
 import FreeCAD as App
 import Part, MeshPart
 V = App.Vector
-OUT_DIR = '/home/giulia/cad/moka_lamp'
+OUT_DIR = os.environ.get("MOKA_DIR", "/home/giulia/cad/moka_lamp")   # cartella del repo
 STL_DIR = os.path.join(OUT_DIR, 'stl'); os.makedirs(STL_DIR, exist_ok=True)
 doc = App.openDocument(os.path.join(OUT_DIR, 'moka_lamp.FCStd'))
 
