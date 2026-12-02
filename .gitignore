@@ -1,0 +1,4 @@
+*.FCBak
+*.FCStd1
+build.log
+__pycache__/

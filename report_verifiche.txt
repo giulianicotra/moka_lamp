@@ -1,0 +1,95 @@
+== SOLIDI E VOLUME DI STAMPA (piatto 220x220x250)
+  Base_Plinto              valido=True solidi=1  ingombro 150x150x27 
+  Base_Coperchio           valido=True solidi=1  ingombro 145x145x3 
+  Base_Caldaia             valido=True solidi=1  ingombro 102x96x66 
+  Base_SupportoJ1          valido=True solidi=1  ingombro 54x52x43 
+  J1_StaffaServo           valido=True solidi=1  ingombro 52x31x3 
+  J1_PiattoRotante         valido=True solidi=1  ingombro 88x88x12 
+  J1_AnelloRitenuta        valido=True solidi=1  ingombro 74x74x3 
+  J2_GuanciaAnteriore      valido=True solidi=1  ingombro 38x28x16 
+  J2_GuanciaPosteriore     valido=True solidi=1  ingombro 38x28x18 
+  Link1_Anteriore          valido=True solidi=1  ingombro 139x47x33 
+  Link1_Posteriore         valido=True solidi=1  ingombro 139x33x13 
+  Link2_Anteriore          valido=True solidi=1  ingombro 98x56x42 
+  Link2_Posteriore         valido=True solidi=1  ingombro 94x56x13 
+  Link2_TappoJ4            valido=True solidi=1  ingombro 54x33x6 
+  Polso_Anteriore          valido=True solidi=1  ingombro 57x39x38 
+  Polso_Coperchio          valido=True solidi=1  ingombro 54x33x5 
+  Testa_Moka               valido=True solidi=1  ingombro 106x97x66 
+  Testa_GuanciaPosteriore  valido=True solidi=1  ingombro 44x26x8 
+  Testa_Coperchio          valido=True solidi=1  ingombro 67x67x19 
+== ALLINEAMENTO FLANGE (distanza radiale centro flangia - asse giunto)
+  J1: 0.000 mm
+  J2: 0.000 mm
+  J3: 0.000 mm
+  J4: 0.000 mm
+  J5: 0.000 mm
+== CONTROLLO SUL DOCUMENTO SALVATO (oggetti FreeCAD, non forme interne)
+  servo J1 nel documento: distanza flangia-asse 0.000 mm
+  servo J2 nel documento: distanza flangia-asse 0.000 mm
+  servo J3 nel documento: distanza flangia-asse 0.000 mm
+  servo J4 nel documento: distanza flangia-asse 0.000 mm
+  servo J5 nel documento: distanza flangia-asse 0.000 mm
+  oggetti fuori posto: 0
+== INTERFERENZE (volume comune > 0.5 mm3), servo + spine inclusi
+  [posa di visualizzazione] nessuna
+  [q2=-60] nessuna
+  [q2=+90] 
+     Base_Coperchio <-> Testa_Moka : 135.8 mm3
+  [q3=-100] 
+     Link1_Posteriore <-> Link2_Posteriore : 20.1 mm3
+  [q3=+100] 
+     Link1_Posteriore <-> Link2_Posteriore : 20.1 mm3
+  [q4=-120] nessuna
+  [q4=+120] nessuna
+  [q5=-30] 
+     Polso_Anteriore <-> Testa_Moka : 208.7 mm3
+  [q5=+110] nessuna
+  [braccio steso orizzontale] nessuna
+== MONTAGGIO: inserimento servo (flange gia' montate, spine scollegate)
+  J1 nel/nella Base_SupportoJ1: OK
+  J2 nel/nella Link1_Anteriore: OK
+  J3 nel/nella Link2_Anteriore: OK
+  J4 nel/nella Link2_Anteriore: OK
+  J5 nel/nella Polso_Anteriore: OK
+== LIMITI GIUNTI (scansione a passi di 5 gradi, primo contatto)
+  q2: da -95 a +95 gradi   (contatti: Link1_Anteriore/J1_PiattoRotante | Link1_Anteriore/J1_PiattoRotante)
+  q3: da -95 a +95 gradi   (contatti: Link2_Posteriore/Link1_Posteriore | Link2_Posteriore/Link1_Posteriore)
+  q4: da -180 a +180 gradi   (contatti: None | None)
+  q5: da -25 a +115 gradi   (contatti: Testa_Moka/Polso_Anteriore | Testa_Moka/Link2_Anteriore)
+== MASSE STIMATE (g; pezzi massicci al 60%, pareti sottili al 100%)
+  Base_Plinto               107.5
+  Base_Coperchio             64.5
+  Base_Caldaia               73.8
+  Base_SupportoJ1            19.1
+  J1_StaffaServo              1.8
+  J1_PiattoRotante           22.3
+  J1_AnelloRitenuta           7.4
+  J2_GuanciaAnteriore         3.9
+  J2_GuanciaPosteriore        4.4
+  Link1_Anteriore            74.9
+  Link1_Posteriore           13.7
+  Link2_Anteriore            62.7
+  Link2_Posteriore           11.1
+  Link2_TappoJ4               5.2
+  Polso_Anteriore            22.1
+  Polso_Coperchio             4.4
+  Testa_Moka                 55.0
+  Testa_GuanciaPosteriore     3.9
+  Testa_Coperchio            11.5
+  RIF_AnelloLED               5.0
+  RIF_Lampadina               8.0
+  RIF_Servo_J1               55.0
+  RIF_Spine_J1                2.0
+  RIF_Servo_J2               55.0
+  RIF_Spine_J2                2.0
+  RIF_Servo_J3               55.0
+  RIF_Spine_J3                2.0
+  RIF_Servo_J4               55.0
+  RIF_Spine_J4                2.0
+  RIF_Servo_J5               55.0
+  RIF_Spine_J5                2.0
+  TOTALE                    867.1
+COPPIE [posa di visualizzazione]: J2=0.37 N*m (13% stallo), J3=0.26 N*m (9% stallo), J5=0.02 N*m (1% stallo)
+COPPIE [braccio steso orizzontale (caso peggiore)]: J2=0.74 N*m (25% stallo), J3=0.30 N*m (10% stallo), J5=0.05 N*m (2% stallo)
+zJ2=122.5  hJ4=87.6  dJ5=22.4

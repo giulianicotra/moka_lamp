@@ -1,0 +1,24 @@
+LISTA VITI (nessun inserto: fori pilota per autofilettanti)
+Le lunghezze sono ricavate dagli spessori del modello.
+
+M2 x 8   testa svasata/cilindrica    36  servo -> alloggi (J2,J3,J4,J5: 8 ciascuno; J1: 4 nella staffa)
+                                         (filettano nei fori del servo: profondita' utile >= 4 mm)
+M3 x 8   testa cilindrica            28  flange J2,J3,J5 (2 lati x 4) + polso su flangia J4 (4)
+                                         ATTENZIONE: verificare che non tocchino il corpo del servo
+                                         oltre la flangia (max 3 mm di filetto nella flangia)
+         vite centrale flangia     -  quelle in dotazione al servo
+M2.5 x 12 autofilettante             16  coperchi alloggi J2,J3,J5 (4 ciascuno) + tappo J4 (4)
+M2.5 x 10 autofilettante              9  anello ritenuta J1 (3), staffa servo J1 -> supporto (4),
+                                         guancia posteriore testa (2, da dentro il bricco)
+M3 x 12  autofilettante              18  coperchio plinto (4), caldaia -> plinto (4), supporto J1 -> plinto (2),
+                                         guance J2 -> piatto rotante (4), coperchi Link1 (4)
+M3 x 12  autofilettante               3  coperchio Link2
+Fori pilota: M3 d2.5, M2.5 d2.1. Avvitare piano; massimo 3-4 smontaggi per foro.
+
+LUNGHEZZE CAVI (percorso nei condotti, senza margine)
+  driver -> J1        70 mm   -> cavo >= 120 mm
+  J1 -> J2           129 mm   -> cavo >= 180 mm (deve torcere +-150 gradi attorno all'asse J1)
+  J2 -> J3           142 mm   -> cavo >= 180 mm
+  J3 -> J4           113 mm   -> cavo >= 150 mm
+  J4 -> J5           118 mm   -> cavo >= 170 mm (torsione J4)
+  base -> testa (fili anello LED + lampadina) ~430 mm -> fili >= 550 mm

@@ -1,0 +1,20 @@
+== ORIENTAMENTO DI STAMPA (ponti = soffitti orizzontali; sbalzi = facce oltre 44 gradi), mm2
+  Base_Plinto              +Z sul piatto  ponti    14  sbalzi    14   150x150 x  27
+  Base_Coperchio           -Z sul piatto  ponti     0  sbalzi     0   145x145 x   3
+  Base_Caldaia             +Z sul piatto  ponti    11  sbalzi    42    96x102 x  65
+  Base_SupportoJ1          -Z sul piatto  ponti    10  sbalzi     0    52x43  x  54
+  J1_StaffaServo           -Z sul piatto  ponti     0  sbalzi     0    52x31  x   3
+  J1_PiattoRotante         +Z sul piatto  ponti    16  sbalzi     0    88x88  x  12
+  J1_AnelloRitenuta        -Z sul piatto  ponti     0  sbalzi     0    74x74  x   3
+  J2_GuanciaAnteriore      -Z sul piatto  ponti    23  sbalzi    89    28x16  x  38
+  J2_GuanciaPosteriore     -Z sul piatto  ponti    35  sbalzi   135    28x18  x  38
+  Link1_Anteriore          -Y sul piatto  ponti  2039  sbalzi     0    33x139 x  47
+  Link1_Posteriore         -Z sul piatto  ponti   576  sbalzi   297    33x13  x 139
+  Link2_Anteriore          -Z sul piatto  ponti  2202  sbalzi   157    56x42  x  98
+  Link2_Posteriore         +Y sul piatto  ponti  1002  sbalzi     0    56x94  x  13
+  Link2_TappoJ4            +Z sul piatto  ponti    81  sbalzi     0    54x33  x   6
+  Polso_Anteriore          -Y sul piatto  ponti   125  sbalzi   285    57x39  x  38
+  Polso_Coperchio          -Y sul piatto  ponti     0  sbalzi     0    54x33  x   5
+  Testa_Moka               +Z sul piatto  ponti  2294  sbalzi    88    97x66  x 105
+  Testa_GuanciaPosteriore  +Y sul piatto  ponti     7  sbalzi    23    26x44  x   8
+  Testa_Coperchio          +Z sul piatto  ponti     0  sbalzi     0    67x67  x  19
