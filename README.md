@@ -27,6 +27,7 @@ Nel resto del README le righe cambiate sono marcate con **🔄**.
 | 6 | Coperchio Link1: 4× 3×12 | **2× 3×10 (vicino a J3) + 1× 3×8 (in basso, lato −X). La quarta vite non va messa** | La vite in basso sul lato +X cade nell'apertura del condotto cavi: dietro non c'è plastica da stringere |
 | 7 | Coperchio plinto: 4× 3×12 da sotto | **4 viti da legno svasate ø3, da sotto la tavola di legno, passanti nel coperchio fino alle colonnine del plinto** | Il coperchio non ha svasature: con le teste sotto, il plinto non appoggerebbe piatto sulla tavola. Così la stessa vite fissa tavola, coperchio e plinto |
 | 8 | "M3 / M2.5 autofilettante" senza altri dettagli | Tipo di vite, testa e lunghezza indicati per ogni sede (sezione **Viti**) | Mancavano le indicazioni per comprarle |
+| 9 | Nessuna verifica sulla vite centrale della flangia motrice | **Verifica prima del montaggio** (sezione **🔄 Verifica: vite centrale della flangia motrice**), con soluzione a trapano sulle parti già stampate | La testa della M3×6 centrale sporge dalla flangia: sul piatto J1 c'è solo 0,5 mm di spazio, sulle guance un incavo di 1,6 mm |
 
 ## File
 
@@ -208,6 +209,37 @@ Lunghezza della vite = plastica sotto la testa + presa, verificata su ogni sede 
 
 Per forare la tavola usa `Base_Coperchio` come dima.
 
+## 🔄 Verifica: vite centrale della flangia motrice
+
+**Da fare su un servo prima di montare qualsiasi giunto.**
+
+La flangia motrice si fissa all'albero con la vite centrale M3×6 in dotazione. Nel modello del servo il foro centrale sulla faccia della flangia è un semplice ø3,2, senza svasatura: la testa quindi sporge dalla faccia per circa 1,7 mm (testa svasata) o 1,8–2,4 mm (testa cilindrica o bombata).
+
+Le parti stampate le lasciano questo spazio:
+
+| Parte | Spazio per la testa |
+|---|---|
+| `J1_PiattoRotante` (mozzo sotto il piatto) | **0,5 mm, nessun incavo** |
+| guance J2, J3, J5 (`J2_GuanciaAnteriore`, guancia integrata di `Link1_Anteriore`, `Testa_Moka`) e polso J4 (`Polso_Anteriore`) | incavo ø6,6 × 1,6 mm |
+
+Se la testa non ci sta, il pezzo appoggia sulla vite invece che sulla flangia. Su J1 è peggio: il piatto non appoggia più sul bordo della caldaia e il peso del braccio finisce sull'albero del servo.
+
+**Verifica:** monta una flangia motrice con la sua vite centrale e misura di quanto sporge la testa dalla faccia della flangia. Guarda anche se il foro centrale della flangia vera ha una svasatura a cono: in quel caso una vite svasata va a filo e non serve fare niente.
+
+| Sporgenza | Cosa fare |
+|---|---|
+| ≤ 0,4 mm | niente |
+| 0,4 – 1,6 mm | forare solo il piatto J1 |
+| > 1,6 mm (il caso più probabile) | forare il piatto J1 **e** guance e polso |
+
+> 💡 **Soluzione senza ristampare: un foro con il trapano.**
+> - **Profondità:** sporgenza misurata + 0,5 mm, misurata sul bordo del foro (circa 3 mm con una testa bombata da 2,4 mm).
+> - **Piatto J1:** foro ø7 al centro del mozzo, sotto il piatto. Il centro sta a metà tra due perni opposti: fai prima un foretto guida da 2–3 mm, poi allarga a ø7. Il mozzo è pieno e spesso circa 10 mm; tra il foro e i perni restano circa 2,3 mm di plastica.
+> - **Guance e polso:** allarga l'incavo esistente con una punta ø7, usando come guida il foro passante ø3,4 al centro. Tra l'incavo e i fori delle 4 viti M3 restano circa 1,8 mm.
+> - **Come:** a mano o con il trapano al minimo, a piccoli passi (ad alta velocità il PLA si scioglie). Va bene anche una svasatrice o una fresa a fondo piatto da 7–8 mm. Prova spesso con flangia e vite montate: il pezzo deve appoggiare piatto sulla flangia, senza dondolare.
+
+La flangia folle non ha questo problema: la sua vite centrale (PA 3,0×5) entra nel foro ø6 della flangia e resta sotto la faccia.
+
 ## Montaggio
 
 1. **Base**:
@@ -240,6 +272,8 @@ Per forare la tavola usa `Base_Coperchio` come dima.
    - 🔄 `Testa_GuanciaPosteriore` avvitata alla flangia folle (4× M3×10) e al colletto, da dentro il bricco (2× 2,5×14);
    - anello LED e lampadina incollati;
    - `Testa_Coperchio`.
+
+🔄 Prima di cominciare fai la **Verifica: vite centrale della flangia motrice** (sezione sopra) ed eventualmente i fori.
 
 Cablare a ogni passo, facendo passare i cavi nei condotti prima di chiudere i coperchi. Prima di avvitare le flange, porta ogni servo al centro (posizione 2048) da software.
 
