@@ -12,6 +12,22 @@ Luce: anello WS2812 da 12 LED (ø40/ø25) + lampadina centrale ø15×35 (fissata
 Arancio = pezzi removibili (coperchi e guance posteriori), blu = flange folli, giallo = lampadina.
 Immagini rigenerabili con `scripts/render_readme.py`.
 
+## ⚠️ Revisione viti (14/12/2026) — cosa è cambiato
+
+Modello e STL **non sono cambiati**: le parti già stampate restano valide. Sono cambiate solo le indicazioni su viti e montaggio, ricontrollate sulle sedi reali del modello e sul [datasheet Feetech STS3215](https://core-electronics.com.au/attachments/uploads/sts3215-smart-servo-datasheet-translated.pdf).
+Nel resto del README le righe cambiate sono marcate con **🔄**.
+
+| # | Prima | Ora | Perché |
+|---|---|---|---|
+| 1 | Flange: 28× M3×8 | **Flange motrici: 16× M3×8. Flange folli: 12× M3×10.** Viti metriche, non autofilettanti | Le flange sono in alluminio con fori filettati M3 (datasheet). Sulle guance posteriori ci sono 8 mm di plastica sotto la testa: una M3×8 non arriverebbe alla flangia. Non usare M3×12 sulle folli: toccherebbe il corpo del servo |
+| 2 | Servo → alloggio: 36× M2×8, "teste svasate a filo" | **36× autofilettanti PA 2,0×8, testa bombata ø ≤ 4,2** | Il datasheet prevede viti autofilettanti PA2.0 nei fori del corpo. Le sedi stampate sono lamature cilindriche ø4,4 × 2 mm, non svasature |
+| 3 | Guancia posteriore testa: 2,5×10 | **2,5×14** | Sotto la testa ci sono 7,6 mm (colletto + fondo del bricco): con ×10 la vite farebbe presa per soli 2,4 mm |
+| 4 | Caldaia → plinto e supporto J1 → plinto: 3×12 | **3×8** | Fondo del plinto spesso 3 mm, foro pilota profondo 6–7 mm: con ×12 la vite va a fondo |
+| 5 | Guance J2 → piatto rotante: 3×12 | **3×10** | Piedino da 4 mm + foro pilota da 7 mm |
+| 6 | Coperchio Link1: 4× 3×12 | **2× 3×10 (vicino a J3) + 1× 3×8 (in basso, lato −X). La quarta vite non va messa** | La vite in basso sul lato +X cade nell'apertura del condotto cavi: dietro non c'è plastica da stringere |
+| 7 | Coperchio plinto: 4× 3×12 da sotto | **4 viti da legno svasate ø3, da sotto la tavola di legno, passanti nel coperchio fino alle colonnine del plinto** | Il coperchio non ha svasature: con le teste sotto, il plinto non appoggerebbe piatto sulla tavola. Così la stessa vite fissa tavola, coperchio e plinto |
+| 8 | "M3 / M2.5 autofilettante" senza altri dettagli | Tipo di vite, testa e lunghezza indicati per ogni sede (sezione **Viti**) | Mancavano le indicazioni per comprarle |
+
 ## File
 
 | File | Contenuto |
@@ -52,10 +68,11 @@ Link 1 = 110 mm (J2→J3), link 2 = 110 mm (J3→J5). L'asse di J2 è a 122,5 mm
 - **Servo**: 5× Feetech STS3215 da 12 V.
   - Ogni servo sta in un alloggio con parte anteriore e coperchio posteriore removibile.
   - Il servo entra dal retro con le flange già montate.
-  - Si fissa con 4 viti M2 sul lato della flangia motrice (teste svasate a filo) e 4 sul retro.
+  - 🔄 Si fissa con 4 viti autofilettanti PA 2,0 sul lato della flangia motrice e 4 sul retro, con le teste bombate nelle lamature ø4,4.
   - I connettori sono sulla faccia posteriore (lato flangia folle). Il coperchio ha una finestra per le spine.
 - **J2, J3, J5 (pitch)**: forcella con due guance. Il servo sta nel link figlio.
   - I mozzi delle guance (ø20,8) girano nei fori dell'alloggio (ø21,2) e si avvitano alle flange, motrice da un lato e folle dall'altro.
+  - 🔄 Le flange sono in alluminio con 4 fori filettati M3 su ø14: le guance si fissano con viti M3 metriche.
   - Il momento flettente va nella plastica, non nell'albero del servo.
 - **J1 (ralla in PLA, senza cuscinetti)**:
   - Il piatto rotante ø88 appoggia sul bordo superiore della caldaia e porta il peso.
@@ -71,6 +88,7 @@ Link 1 = 110 mm (J2→J3), link 2 = 110 mm (J3→J5). L'asse di J2 è a 122,5 mm
   - I fili dell'anello e della lampadina seguono lo stesso percorso ed entrano nel bricco da un foro vicino al colletto.
 - **Plinto**: ottagono da 150 mm. Contiene driver servo 42×33×8, ESP32-C6 Beetle, DC-DC, 2 breadboard, presa jack 12 V e uscita USB-C.
   **La lampada da sola si ribalta con il braccio steso** (0,74 N·m contro circa 0,68 N·m di stabilità): va avvitata a una base di legno.
+  🔄 Si fissa con 4 viti da legno passanti da sotto la tavola (vedi **Viti**).
 
 ## Verifiche fatte (in `report_verifiche.txt`)
 
@@ -97,7 +115,9 @@ Link 1 = 110 mm (J2→J3), link 2 = 110 mm (J3→J5). L'asse di J2 è a 122,5 mm
 | servo nell'alloggio | 0,25 mm per lato |
 | perni J1 nei fori della flangia | ø2,3 |
 | fori di passaggio | M2 ø2,4, M2.5 ø2,8, M3 ø3,4 |
-| fori pilota per autofilettanti (niente inserti) | M3 ø2,5, M2.5 ø2,1 |
+| fori pilota per autofilettanti (niente inserti) | viti da 3,0 ø2,5, viti da 2,5 ø2,1 |
+| 🔄 lamature teste viti servo | ø4,4 × 2 mm (staffa J1: ø4,4 × 1,5 mm) |
+| 🔄 lamature teste viti coperchi e tappo J4 | ø4,6 × 2 mm |
 
 Se la stampante tende ad allargare o stringere i fori, correggi dallo slicer (compensazione XY dei fori) o dai parametri `bore_r` e `hub_r` dello script. Non limare a mano.
 
@@ -127,8 +147,9 @@ Se la stampante tende ad allargare o stringere i fori, correggi dallo slicer (co
 
 1. **`Polso_Anteriore` + `Polso_Coperchio`** (circa 27 g). Su questo pezzo verifichi tutto quello che si ripete negli altri alloggi:
    - il servo entra con le flange montate, senza forzare e senza ballare;
-   - le M2 entrano nei fori del servo e fanno presa;
-   - il coperchio si chiude con le M2.5 autofilettanti, senza spaccare le pareti;
+   - 🔄 le PA 2,0 entrano nei fori del servo e fanno presa: se vanno a fondo prima di stringere, usa ×6 invece di ×8;
+   - il coperchio si chiude con le autofilettanti da 2,5, senza spaccare le pareti;
+   - 🔄 la flangia motrice J4 si avvita al polso con le M3×8, entrando dai fori di accesso;
    - con il coperchio chiuso le spine dei connettori entrano dalla finestra;
    - il foro del mozzo J5 (ø21,2) è tondo e liscio.
 2. **Prova della ralla J1**. Nello slicer taglia la parte alta di `Base_Caldaia` (ultimi 10 mm) e il piatto rotante. Controlla che la gonna giri nel foro senza gioco eccessivo e che l'anello di ritenuta si avviti.
@@ -143,11 +164,7 @@ Se il test non va, correggi i parametri nello script, rigenera e riesporta gli S
 - 5× Feetech STS3215 12 V, con flange e viti delle flange in dotazione
 - Driver servo, DC-DC, ESP32-C6 Beetle, 2 breadboard, presa jack 12 V
 - Anello WS2812 da 12 LED, lampadina ø15×35
-- Viti (dettagli in `lista_viti.txt`):
-  - 36× M2×8;
-  - 28× M3×8 per le flange: **verifica che non entrino più di 3 mm nella flangia**, altrimenti toccano il servo;
-  - 25× M2.5 autofilettanti (16 da 12 mm, 9 da 10 mm);
-  - 21× M3×12 autofilettanti.
+- 🔄 Viti: vedi la sezione **Viti** qui sotto (anche in `lista_viti.txt`).
 - Cavi dei servo:
 
 | Tratto | Lunghezza minima |
@@ -162,36 +179,65 @@ Se il test non va, correggi i parametri nello script, rigenera e riesporta gli S
 - Fili per anello LED e lampadina: almeno 55 cm.
 - Base di legno per fissare il plinto. Grasso al PTFE per la ralla J1.
 
+## 🔄 Viti
+
+Lunghezza della vite = plastica sotto la testa + presa, verificata su ogni sede del modello.
+
+**Tipi di vite**
+- **Metriche M3** (ISO 4762 a brugola, o ISO 7380 a testa bassa): solo nelle flange dei servo, che sono in alluminio con fori filettati.
+- **Autofilettanti per plastica**: tutte le altre. Vanno bene le viti per plastica tipo PT, le comuni autofilettanti a croce testa bombata (PA) dei kit per elettronica, o le autofilettanti per lamiera DIN 7981. Diametro 2,0, 2,5 o 3,0 (2,9 per DIN 7981). Avvitarle a mano, senza forzare: ogni foro regge 3–4 smontaggi.
+- **Viti in dotazione ai servo**: M3×6 metrica al centro della flangia motrice, PA 3,0×5 al centro della flangia folle.
+
+| Stato | Dove | Q.tà | Vite | Testa | Plastica sotto la testa + presa |
+|---|---|---|---|---|---|
+| 🔄 | Servo → alloggio (J2–J5: 8 ciascuno; J1: 4 nella staffa) | 36 | autofilettante PA 2,0×8 | bombata, ø ≤ 4,2 | 4,2 (davanti) / 3,6 (dietro) + foro nel servo. Profondità non indicata dal datasheet: se va a fondo, ×6 |
+| 🔄 | Flange motrici: J2, J3, J4 (polso), J5 (testa) | 16 | **M3×8 metrica** | cilindrica; sul polso J4 testa bassa (≈1 mm di spazio sotto il servo J5) | 6 + 2 (piastra flangia 2,5; dietro c'è un vuoto di 2,2 mm, quindi massimo M3×10) |
+| 🔄 | Flange folli: J2, J3, J5 | 12 | **M3×10 metrica** | cilindrica | 8 + 2 (piastra flangia 2,1; massimo 3,4 mm oltre la faccia, **non ×12**) |
+| = | Coperchi alloggi J2, J3, J5 + tappo J4 | 16 | autofilettante 2,5×12 | cilindrica o bombata, ø ≤ 4,5 (lamatura ø4,6 × 2) | 3,4 + 8,6 (foro pilota 10) |
+| = | Anello di ritenuta J1 | 3 | autofilettante 2,5×10 | bombata | 3 + 7 (foro pilota 8) |
+| = | Staffa J1 → supporto | 4 | autofilettante 2,5×10 | bombata | 3 + 7 (foro pilota 10) |
+| 🔄 | Guancia posteriore testa (da dentro il bricco) | 2 | autofilettante **2,5×14** | bombata | 7,6 + 6,4 (foro pilota 9) |
+| 🔄 | Caldaia → plinto (da dentro il plinto) | 4 | autofilettante **3×8** | bombata | 3 + 5 (foro pilota 7) |
+| 🔄 | Supporto J1 → plinto (da dentro il plinto) | 2 | autofilettante **3×8** | bombata | 3 + 5 (foro pilota 6) |
+| 🔄 | Guance J2 → piatto rotante | 4 | autofilettante **3×10** | bombata | 4 + 6 (foro pilota 7) |
+| 🔄 | Coperchio Link1, viti vicino a J3 | 2 | autofilettante **3×10** | bombata | 4,5 + 5,5 (foro pilota 6) |
+| 🔄 | Coperchio Link1, vite in basso lato −X | 1 | autofilettante **3×8** | bombata | 2,5 + 5,5 (foro pilota 6) |
+| 🔄 | Coperchio Link1, vite in basso lato +X | 0 | **non mettere** | — | cade nell'apertura del condotto cavi |
+| = | Coperchio Link2 | 3 | autofilettante 3×12 | bombata | 8 + 4 (foro pilota 5) |
+| 🔄 | Tavola di legno + coperchio → plinto | 4 | **vite da legno svasata ø3,0** | svasata, nella tavola | tavola + 3 + 10–15 (foro pilota nel plinto profondo 24). Con tavola da 18 mm: 3×35 |
+
+Per forare la tavola usa `Base_Coperchio` come dima.
+
 ## Montaggio
 
 1. **Base**:
    - elettronica nel plinto;
-   - supporto J1 avvitato al plinto da sotto;
+   - 🔄 supporto J1 avvitato al plinto da dentro il plinto (2× 3×8);
    - servo J1 nel supporto, poi staffa sopra;
    - spine J1 nel plinto dal foro sotto il supporto.
 2. **Ralla J1**:
    - piatto rotante nella caldaia, con i 4 perni nei fori della flangia;
-   - anello di ritenuta avvitato da sotto (3× M2.5);
-   - poi caldaia sul plinto (4× M3 da sotto);
-   - coperchio del plinto.
+   - anello di ritenuta avvitato da sotto (3× 2,5×10);
+   - 🔄 poi caldaia sul plinto (4× 3×8, da dentro il plinto);
+   - 🔄 coperchio del plinto: appoggialo sulla tavola di legno e fissa tutto con 4 viti da legno da sotto la tavola.
 3. **Link 1**:
    - servo J2 in `Link1_Anteriore`;
-   - guancia anteriore J2 avvitata alla flangia motrice, poi al piatto rotante.
+   - 🔄 guancia anteriore J2 avvitata alla flangia motrice (4× M3×8), poi al piatto rotante (2× 3×10).
 4. **Link 2**:
    - servo J3 in `Link2_Anteriore`;
-   - Link 2 sul mozzo della guancia integrata di Link 1, avvitato alla flangia motrice J3.
+   - 🔄 Link 2 sul mozzo della guancia integrata di Link 1, avvitato alla flangia motrice J3 (4× M3×8).
 5. **Servo J4** nel tubo di Link 2, cavo nel vano sotto, poi `Link2_TappoJ4`.
 6. **Polso**:
    - `Polso_Anteriore` sul mozzo del tappo;
-   - viti sulla flangia J4 attraverso i fori di accesso, prima di inserire il servo J5.
+   - 🔄 viti sulla flangia J4 (4× M3×8 a testa bassa) attraverso i fori di accesso, prima di inserire il servo J5.
 7. **Servo J5** nel polso, poi `Polso_Coperchio`.
 8. **Coperchi posteriori**:
    - `Link2_Posteriore`;
-   - `Link1_Posteriore` (chiude anche il condotto cavi);
-   - `J2_GuanciaPosteriore`, avvitata alla flangia folle J2 e al piatto.
+   - 🔄 `Link1_Posteriore` (chiude anche il condotto cavi): 3 viti, la quarta (in basso, lato +X) non va messa; flangia folle J3 con 4× M3×10;
+   - 🔄 `J2_GuanciaPosteriore`, avvitata alla flangia folle J2 (4× M3×10) e al piatto (2× 3×10).
 9. **Testa**:
-   - `Testa_Moka` sulla flangia motrice J5;
-   - `Testa_GuanciaPosteriore` avvitata alla flangia folle e al colletto, da dentro il bricco;
+   - 🔄 `Testa_Moka` sulla flangia motrice J5 (4× M3×8);
+   - 🔄 `Testa_GuanciaPosteriore` avvitata alla flangia folle (4× M3×10) e al colletto, da dentro il bricco (2× 2,5×14);
    - anello LED e lampadina incollati;
    - `Testa_Coperchio`.
 
@@ -200,5 +246,6 @@ Cablare a ogni passo, facendo passare i cavi nei condotti prima di chiudere i co
 ## Cose rimaste aperte
 
 - L'ingombro delle spine dei connettori è stimato in circa 10 mm dalla faccia del servo: va confermato con il test del polso.
-- La posizione dei connettori è ricavata dallo STEP del servo, perché non c'è un disegno ufficiale.
+- La posizione dei connettori è ricavata dallo STEP del servo, perché non c'è un disegno quotato.
+- 🔄 La profondità dei fori di fissaggio del servo non è nel datasheet: verificala con le prime viti PA 2,0×8 (vedi **Viti**).
 - Massa e coppie usano un riempimento stimato: possono variare del ±15%.
